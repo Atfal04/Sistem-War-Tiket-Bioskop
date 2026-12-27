@@ -2,7 +2,7 @@ import json
 
 import pytest
 from pydantic import ValidationError
-t
+
 
 from ai_evaluator.evaluator import (FakeVendorClient, GradingSummary, IAIEvaluator, LocalRuleEvaluator,
                                     MockAIEvaluator, TransientAIError)
