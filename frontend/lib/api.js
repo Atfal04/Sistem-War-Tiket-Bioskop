@@ -74,6 +74,10 @@ export async function api(path, method = "GET", body) {
     body: body && JSON.stringify(body),
   });
   const data = r.status === 204 ? null : await r.json().catch(() => null);
+  // Sesi habis: kembali ke halaman masuk, bukan menampilkan error yang membingungkan
+  if (r.status === 401 && !path.startsWith("/api/auth/") && typeof window !== "undefined") {
+    sessionStorage.removeItem("user"); sessionStorage.removeItem("token"); location.assign("/login");
+  }
   if (!r.ok) throw new Error(typeof data?.detail === "string" ? data.detail : `Permintaan gagal (${r.status}). Periksa isian lalu coba lagi.`);
   return data;
 }

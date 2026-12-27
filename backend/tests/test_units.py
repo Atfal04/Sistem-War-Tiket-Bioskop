@@ -2,7 +2,7 @@ import json
 
 import pytest
 from pydantic import ValidationError
-
+from sqlalchemy import select
 
 from ai_evaluator.evaluator import (FakeVendorClient, GradingSummary, IAIEvaluator, LocalRuleEvaluator,
                                     MockAIEvaluator, TransientAIError)

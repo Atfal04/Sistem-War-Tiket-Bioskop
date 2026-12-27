@@ -45,6 +45,6 @@ export default function Shell({ children }) {
       <span className="hidden sm:inline px-2 pb-3 font-bold">Halo, {user.name}</span>
       <button onClick={logout} className="mb-2 border-[3px] border-black bg-white px-5 py-2 text-sm font-extrabold uppercase shadow-[4px_4px_0_#000] hover:bg-[#ff3b3b] cursor-pointer">Keluar</button>
     </nav>
-    <main className={["/", "/pilih-film"].includes(path) ? "" : "max-w-6xl mx-auto p-6"}>{children}</main>
+    <main className={["/", "/pilih-film", "/films", "/laporan"].includes(path) ? "" : "max-w-6xl mx-auto p-6"}>{children}</main>
   </>);
 }

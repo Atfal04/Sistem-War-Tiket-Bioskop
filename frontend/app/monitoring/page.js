@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api, rupiah } from "../../lib/api";
+import SalesChart from "../../components/SalesChart";
 export default function Operasional() {
   const [d, setD] = useState(); const [online, setOnline] = useState(0); const [live, setLive] = useState(false);
   const [feed, setFeed] = useState([]); const [code, setCode] = useState(""); const [check, setCheck] = useState("");
@@ -21,6 +22,7 @@ export default function Operasional() {
   return (<div className="grid gap-8">
     <div className="stub !bg-black text-white flex justify-between flex-wrap gap-2"><h1 className="text-4xl">Pusat operasional</h1><p className="font-bold">{live ? "● Terhubung" : "○ Terputus"}</p></div>
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">{cards.map(([k, v, c]) => <div key={k} className="stub" style={{ background: c }}><p className="font-bold uppercase">{k}</p><p className="text-3xl font-extrabold">{v}</p></div>)}</div>
+    <SalesChart />
     <section className="stub"><h2 className="text-2xl mb-3">Keterisian jadwal</h2>
       {!d?.shows.length && <p>Belum ada penjualan.</p>}
       {d?.shows.map((s, i) => (<div key={i} className="mb-3"><p><b>{s.film}</b>, {s.cinema}, {s.studio}, {s.date} {s.time}: {s.sold}/{s.capacity} {s.sold >= s.capacity && <b>PENUH</b>}</p>
