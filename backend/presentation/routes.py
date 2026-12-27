@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
@@ -6,7 +8,7 @@ from business_logic.posters import UPLOADS, PosterStorage
 from audit_log.tracker import MemoryLogTracker
 from business_logic.exceptions import AuthError, ForbiddenError
 from business_logic.payments import default_payments
-from business_logic.reports import AdminOverviewGenerator, CsvExporter, SalesReportGenerator
+from business_logic.reports import AdminOverviewGenerator, CsvExporter, SalesReportGenerator, SalesTrendGenerator
 from business_logic.service import AuthService, AuditService, BookingService, FilmService, ReviewService
 from data_access.repository import Repository
 from presentation.handlers import booking_out, film_out
@@ -159,6 +161,14 @@ def audit_stats(service=Depends(audit_service)):
 async def upload_poster(request: Request):
     data = await request.body()
     return {"path": PosterStorage(UPLOADS).save(data)}
+
+
+Period = Literal["today", "week", "month", "year", "all"]
+
+
+@router.get("/reports/sales", dependencies=[Depends(admin)])
+def sales(period: Period = "today", repo=Depends(get_repo)):
+    return SalesTrendGenerator(repo, period, config.TIMEZONE).generate()
 
 
 @router.get("/admin/overview", dependencies=[Depends(admin)])
